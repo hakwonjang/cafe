@@ -78,8 +78,14 @@ label.lb{display:block;font-size:14px;font-weight:700;margin:0 0 8px}
 .bnav svg{width:22px;height:22px}
 .banner{margin:12px 20px 0;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;display:flex;gap:10px;align-items:center;font-size:13px}
 .stamp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
-.stamp i{aspect-ratio:1;border-radius:50%;background:var(--am);display:block}
-.stamp i.e{background:transparent;border:2px dashed #A8790F}
+.stamp i{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;text-align:center;line-height:1.05}
+.stamp i.k{background:#C9471F;color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #C9471F;font-size:12px;font-weight:700;letter-spacing:-.5px;transform:rotate(-12deg)}
+.stamp i.k:nth-child(even){transform:rotate(-6deg)}
+.stamp i.e{background:transparent;border:2px dashed #A8790F;color:#D8C08A;font-size:13px;font-weight:600}
+.stamp i.g{background:#fff;border:2px dashed #A8790F;color:#A8790F}
+.stamp i.g.k{background:#C9471F;color:#fff}
+.stamp i.new{animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
 .car{overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .car .track{display:flex;transition:transform .5s ease}
 .car .slide{flex:0 0 100%;display:flex;gap:14px;align-items:center;padding:14px}
@@ -218,7 +224,10 @@ function banner(list){if(!list||!list.length)return '';return '<div class="banne
 // ---------- 손님 ----------
 function pHome(){
   var c=S.customer,n=c.stamps,dots='';
-  for(var i=0;i<10;i++)dots+='<i class="'+(i<n?'':'e')+'"></i>';
+  var nm=String(S.shop.name||'카페'),h=Math.ceil(nm.length/2),lab=nm.length>2?esc(nm.slice(0,h))+'<br>'+esc(nm.slice(h)):esc(nm);
+  var gift='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+  var seen=+(localStorage.getItem('cf_stseen')||0);try{localStorage.setItem('cf_stseen',n)}catch(_){}
+  for(var i=0;i<10;i++){var on=i<n,nw=on&&i>=seen&&i===n-1?' new':'';dots+=i===9?'<i class="g'+(on?' k':'')+nw+'" aria-label="선물">'+(on?lab:gift)+'</i>':on?'<i class="k'+nw+'">'+lab+'</i>':'<i class="e">'+(i+1)+'</i>'}
   var cp=S.coupons.filter(function(x){return !x.used});
   var slides=S.slides.map(menuBy).filter(Boolean);
   var labels=['이번 주 신메뉴 · 겨울 한정','이번 주 추천','단골 인기 메뉴'];
