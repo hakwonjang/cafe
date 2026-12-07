@@ -191,6 +191,11 @@ var slideI=0,slideTimer=null;
 
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
 function go(page,extra,nohist){S.page=page;F=extra||{};save();if(!nohist)try{history.pushState({r:S.role,p:page,x:extra||{}},'')}catch(e){}render();window.scrollTo(0,0)}
+function stampBox(){
+  return '<section class="sec card y"><h2>스탬프 적립·쿠폰 사용</h2><label class="small" for="cph">손님 전화번호 (전체)</label><input id="cph" class="input" data-m="cph" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" value="'+esc(F.cph||'')+'" placeholder="010-0000-0000" style="margin-top:6px;font-size:20px;letter-spacing:1px;border:none"><p class="small" style="margin-top:6px">뒤 4자리는 겹칠 수 있어서 번호 전체를 넣어요 · 체험판 손님 번호는 010-0000-1234</p><div class="grid2" style="margin-top:10px"><button class="btn" data-a="stampAdd">스탬프 +1</button><button class="btn o" style="background:transparent" data-a="couponFind">쿠폰 사용</button></div>'+
+    (F.showCoupons?'<div style="margin-top:12px;background:#fff;border-radius:12px;padding:6px 12px">'+(S.coupons.filter(function(x){return !x.used}).map(function(x){return '<div class="row" style="min-height:48px;border-bottom:1px solid #F3E9E4"><span style="font-size:14px">'+esc(x.title)+'</span><button class="btn sm" data-a="couponUse" data-v="'+x.id+'">사용 처리</button></div>'}).join('')||'<p class="muted" style="padding:10px 0">사용할 쿠폰이 없어요</p>')+'</div>':'')+'</section>';
+}
+function telOk(){var a=String(F.cph||'').replace(/\D/g,'');if(a.length<10){toast('손님 전화번호를 끝까지 넣어 주세요');return false}if(a!==S.customer.phone.replace(/\D/g,'')){toast('등록된 손님이 아니에요 · 체험판 번호는 010-0000-1234');return false}return true}
 function me(){return S.staff.filter(function(x){return x.id===S.meStaff})[0]||S.staff[0]}
 function staffBy(id){return S.staff.filter(function(x){return x.id===id})[0]||{name:'(삭제된 직원)',kind:''}}
 function menuBy(id){return S.menu.filter(function(x){return x.id===id})[0]}
@@ -244,7 +249,7 @@ function pMenu(){
   var cats=['전체','커피','라떼·티'],cat=F.cat||'전체';
   var list=S.menu.filter(function(m){return cat==='전체'||m.cat===cat});
   var nw=S.menu.filter(function(m){return m.isNew})[0];
-  return head('메뉴판','계산할 때 전화번호 뒤 4자리를 말하면 스탬프가 적립돼요')+
+  return head('메뉴판','계산할 때 전화번호를 말하면 스탬프가 적립돼요')+
   '<section class="sec"><div class="tabs">'+cats.map(function(c){return '<button data-a="f" data-k="cat" data-v="'+c+'" class="'+(c===cat?'on':'')+'">'+c+'</button>'}).join('')+'</div></section>'+
   (nw?'<section class="sec card y" style="display:flex;gap:14px;align-items:center;padding:14px"><img src="'+nw.img+'" alt="" style="width:84px;height:84px;border-radius:14px;object-fit:cover"><div><p class="small b" style="color:var(--am2)">신메뉴 · 겨울 한정</p><p style="font-size:17px;font-weight:700;margin-top:2px">'+esc(nw.name)+'</p><p class="small" style="margin-top:2px">'+esc(nw.desc)+'</p><p class="b" style="margin-top:6px">'+won(nw.price)+'</p></div></section>':'')+
   '<section class="sec">'+list.map(function(m){return '<div class="mi"><img src="'+m.img+'" alt=""><div style="flex:1"><p style="font-size:15px;font-weight:500">'+esc(m.name)+'</p><p class="small muted" style="margin-top:2px">'+esc(m.desc)+'</p></div><p class="b">'+won(m.price)+'</p></div>'}).join('')+'</section>'+
@@ -344,8 +349,7 @@ function pStaffHome(){
     (att&&att.in?'<p class="muted" style="margin-top:4px">출근 기록 '+att.in+(att.out?' · 퇴근 기록 '+att.out:'')+' · 사장님께 바로 전달됐어요</p>':'')+
     '<div class="grid2" style="margin-top:14px"><button class="btn '+(att&&att.in?'o':'')+'" '+(!signed||(att&&att.in)?'disabled':'')+' data-a="clockIn">'+(att&&att.in?'출근 완료':'출근하기')+'</button><button class="btn" '+(!signed||!att||!att.in||att.out?'disabled':'')+' data-a="clockOut">'+(att&&att.out?'퇴근 완료':'퇴근하기')+'</button></div>'+
     (sh?'<div class="card ly" style="margin-top:12px;padding:12px;font-size:13px;line-height:1.6"><b>퇴근 누르는 거 잊지 마세요!</b><br>'+sh.split('-')[1]+'에 퇴근 알림, 10분 뒤에도 기록이 없으면 한 번 더 알려 드려요. 출퇴근 기록이 빠지면 급여 계산에 영향이 있어요.</div>':'')+'</section>';
-  h+='<section class="sec card y"><h2>스탬프 적립·쿠폰 사용</h2><label class="small" for="p4">손님 전화번호 뒤 4자리</label><input id="p4" class="input" data-m="p4" inputmode="numeric" maxlength="4" value="'+esc(F.p4||'')+'" placeholder="1234" style="margin-top:6px;font-size:20px;letter-spacing:4px;border:none"><p class="small" style="margin-top:6px">체험판 손님 번호 뒤 4자리는 1234예요</p><div class="grid2" style="margin-top:10px"><button class="btn" data-a="stampAdd">스탬프 +1</button><button class="btn o" style="background:transparent" data-a="couponFind">쿠폰 사용</button></div>'+
-    (F.showCoupons?'<div style="margin-top:12px;background:#fff;border-radius:12px;padding:6px 12px">'+(S.coupons.filter(function(x){return !x.used}).map(function(x){return '<div class="row" style="min-height:48px;border-bottom:1px solid #F3E9E4"><span style="font-size:14px">'+esc(x.title)+'</span><button class="btn sm" data-a="couponUse" data-v="'+x.id+'">사용 처리</button></div>'}).join('')||'<p class="muted" style="padding:10px 0">사용할 쿠폰이 없어요</p>')+'</div>':'')+'</section>';
+  h+=stampBox();
   h+='<section class="sec"><div class="row"><h2>오늘 예약·주문</h2><span class="muted">'+todays.length+'건</span></div><div style="display:flex;flex-direction:column;gap:8px">'+(todays.map(function(r){return '<div class="card rowl" style="padding:14px"><p style="width:48px;font-weight:700">'+r.time+'</p><div style="flex:1"><p style="font-size:14px;font-weight:500">'+esc(r.title)+'</p><p class="small muted">'+esc(r.name)+(r.detail?' · '+esc(r.detail):'')+'</p></div><span class="badge '+(r.status==='입금 대기'?'':'g')+'">'+r.status+'</span></div>'}).join('')||'<p class="muted">오늘 예약이 없어요</p>')+'</div></section>';
   h+='<section class="sec card"><h2 style="margin-bottom:4px">이번 주 내 근무표</h2><p class="small muted" style="margin-bottom:10px">사장님이 정한 시간이 자동으로 들어와요 · 시간이 없는 날은 휴무</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11px">'+['월','화','수','목','금','토','일'].map(function(d){var v=st.schedule[d],isT=WD[new Date().getDay()]===d;return '<div style="padding:8px 0;border-radius:8px;background:'+(isT?'var(--y)':'var(--soft)')+';'+(v?'':'color:var(--mute)')+'"><b>'+d+'</b><br>'+(v?v.replace(/:00/g,'').replace('-','-'):'휴무')+'</div>'}).join('')+'</div></section>';
   h+='<section class="sec grid2"><button class="btn o" data-a="go" data-v="sorder">재료 발주</button><button class="btn" data-a="go" data-v="smsg">단골 문자 보내기</button></section><p class="small muted" style="text-align:center;margin-top:8px">'+(st.perms.orderDirect&&st.perms.msgDirect?'발주와 문자를 바로 처리할 수 있는 권한이 있어요':'발주와 문자는 사장님이 확인한 뒤에 처리돼요')+'</p><div class="sp"></div>';
@@ -406,6 +410,7 @@ function pOwnerHome(){
   if(directs.length)h+='<p class="b" style="font-size:13px;margin:14px 0 4px">직원이 직접 처리한 내역</p><div class="list">'+directs.map(function(d){return '<div class="row small"><span>'+esc(d[1])+'</span><span class="muted">'+d[0]+'</span></div>'}).join('')+'</div>';
   h+='</section>';
   h+='<section class="sec grid2">'+[['오늘 예약',todayR+' 건'],['입금 대기',waiting+' 건'],['스탬프 적립',S.stampLog+' 회']].map(function(x){return '<div class="card" style="padding:14px"><p class="small muted">'+x[0]+'</p><p style="font-size:22px;font-weight:700;margin-top:4px">'+x[1]+'</p></div>'}).join('')+'<div class="card y" style="padding:14px"><label class="small" for="sl">오늘 매출 기록</label><input id="sl" class="input" data-m2="sales" inputmode="numeric" value="'+esc(S.sales)+'" placeholder="금액 입력" style="margin-top:6px;min-height:40px;border:none"></div></section>';
+  h+=stampBox();
   // 출퇴근
   h+='<section class="sec card"><div class="row"><h2 style="margin:0">오늘 출퇴근</h2><button class="back" data-a="go" data-v="ostaff">전체 기록</button></div><div class="list" style="margin-top:6px">'+S.staff.map(function(st){var a=S.attendance.filter(function(x){return x.staff===st.id&&x.date===t})[0],miss=S.attendance.filter(function(x){return x.staff===st.id&&x.in&&!x.out&&x.date<t})[0];return '<div class="row" style="font-size:14px"><span>'+esc(st.name)+' <span class="badge '+(st.kind==='직원'?'g':'')+'" style="font-size:11px;padding:2px 6px">'+esc(st.kind)+'</span></span>'+(miss?'<span class="warn">'+md(miss.date)+' 퇴근 기록 없음</span>':'<span>'+(a?'출근 '+a.in+(a.out?' · 퇴근 '+a.out:' · 근무 중'):(todayShift(st)?'출근 전':'휴무'))+'</span>')+'</div>'}).join('')+'</div></section>';
   // 예약
@@ -521,11 +526,11 @@ var A={
   meStaff:function(d,el){},
   clockIn:function(){var st=me(),a=myAtt(st);if(a&&a.in)return;S.attendance.push({id:uid(),staff:st.id,date:today(),in:hm(),out:''});S.alerts.owner.unshift(st.name+' 님 출근 '+hm());save();render();toast('출근을 기록했어요 · 사장님께 전달됐어요')},
   clockOut:function(){var st=me(),a=myAtt(st);if(!a||a.out)return;F.justOut=true;a.out=hm();S.alerts.owner.unshift(st.name+' 님 퇴근 '+a.out);save();render();toast('퇴근을 기록했어요 · 수고하셨어요!')},
-  stampAdd:function(){var st=me();if(!st.perms.stamp){toast('스탬프 권한이 없어요');return}if((F.p4||'')!==S.customer.phone.slice(-4)){toast('체험판 손님 번호 뒤 4자리는 1234예요');return}
+  stampAdd:function(){if(S.role!=='owner'&&!me().perms.stamp){toast('스탬프 권한이 없어요');return}if(!telOk())return;
     S.customer.stamps++;S.stampLog++;S.customer.visits++;var msg='스탬프 1개 적립 ('+S.customer.stamps+'/10)';
     if(S.customer.stamps>=10){S.customer.stamps=0;S.coupons.unshift({id:uid(),type:'스탬프',title:'아메리카노 1잔 무료',until:'발급일부터 30일',used:false});msg='스탬프 10개 완성! 아메리카노 쿠폰을 보냈어요'}
     save();render();toast(msg)},
-  couponFind:function(){if((F.p4||'')!==S.customer.phone.slice(-4)){toast('체험판 손님 번호 뒤 4자리는 1234예요');return}F.showCoupons=!F.showCoupons;render()},
+  couponFind:function(){if(S.role!=='owner'&&!me().perms.stamp){toast('쿠폰 사용 권한이 없어요');return}if(!telOk())return;F.showCoupons=!F.showCoupons;render()},
   couponUse:function(d){var c=S.coupons.filter(function(x){return x.id===d.v})[0];if(c){c.used=true;c.until='사용 완료';save();render();toast('쿠폰을 사용 처리했어요')}},
   oq:function(d){F.q=F.q||{};F.q[d.v]=Math.max(0,(F.q[d.v]||0)+ +d.d);render()},
   addItem:function(){var n=(F.newItem||'').trim();if(!n)return;if(S.orderItems.indexOf(n)<0)S.orderItems.push(n);F.q=F.q||{};F.q[n]=1;F.newItem='';save();render()},
@@ -576,7 +581,7 @@ document.addEventListener('change',function(e){var el=e.target;
   if(el.hasAttribute('data-target')){S.shop.target=+el.value.replace(/\D/g,'')||30;save();render()}
   if(el.dataset.m2){S[el.dataset.m2]=el.value;save();toast('오늘 매출을 기록했어요')}
 });
-document.addEventListener('input',function(e){var el=e.target;if(el.dataset.m&&el.type!=='checkbox'){F[el.dataset.m]=el.value;if(el.dataset.m==='wage'){/* 가볍게 */}}});
+document.addEventListener('input',function(e){var el=e.target;if(el.dataset.m&&el.type!=='checkbox'){if(el.dataset.m==='cph'){var g=el.value.replace(/\D/g,'').slice(0,11);el.value=g.length<4?g:g.length<8?g.slice(0,3)+'-'+g.slice(3):g.length<11?g.slice(0,3)+'-'+g.slice(3,6)+'-'+g.slice(6):g.slice(0,3)+'-'+g.slice(3,7)+'-'+g.slice(7)}F[el.dataset.m]=el.value;if(el.dataset.m==='wage'){/* 가볍게 */}}});
 S.page=HOME[S.role];F={};save();try{history.replaceState({r:S.role,p:S.page,x:{}},'')}catch(e){}
 window.addEventListener('popstate',function(e){var st=e.state;if(!st||!st.r)return;S.role=st.r;go(st.p,st.x,true)});
 render();
