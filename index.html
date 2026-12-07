@@ -204,8 +204,7 @@ var IC={
 function svg(n,c){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
 function rolebar(){
   var r=S.role;
-  return '<div class="rolebar"><button data-a="role" data-v="customer" class="'+(r==='customer'?'on':'')+'">손님</button><button data-a="role" data-v="staff" class="'+(r==='staff'?'on':'')+'">직원</button><button data-a="role" data-v="owner" class="'+(r==='owner'?'on':'')+'">사장님</button></div>'+
-  '<div class="demo">체험판 · 가상 정보예요 · 위에서 화면을 바꿔 보세요<button data-a="reset">처음 상태로</button></div>';
+  return '<div class="rolebar"><button data-a="role" data-v="customer" class="'+(r==='customer'?'on':'')+'">손님</button><button data-a="role" data-v="staff" class="'+(r==='staff'?'on':'')+'">직원</button><button data-a="role" data-v="owner" class="'+(r==='owner'?'on':'')+'">사장님</button></div>';
 }
 function bnav(){
   var p=S.page,items=[['home','홈','home'],['menu','메뉴판','menu'],['reserve','예약','resv'],['coupon','쿠폰함','coupon'],['my','내 정보','my']];
