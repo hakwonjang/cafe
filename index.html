@@ -178,7 +178,7 @@ function defaults(){
 }
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.shop)S=defaults();
+S=defaults();/* 상담용: 열 때마다 처음 상태 */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var F={};// 화면 안 입력값
 var slideI=0,slideTimer=null;
@@ -325,6 +325,7 @@ function pMy(){
 function todayShift(st){var w=WD[new Date().getDay()];return st.schedule[w]||''}
 function myAtt(st){return S.attendance.filter(function(a){return a.staff===st.id&&a.date===today()})[0]}
 function pStaffHome(){
+  var st0=me(),a0=myAtt(st0);if(a0&&a0.out&&!F.justOut){S.attendance=S.attendance.filter(function(x){return x!==a0});save()}
   var st=me(),sh=todayShift(st),att=myAtt(st),signed=st.contract&&st.contract.status==='서명 완료';
   var todays=S.reservations.filter(function(r){return r.date===today()}).sort(function(a,b){return a.time<b.time?-1:1});
   var sel='<select class="input" style="min-height:36px;width:auto;font-size:13px;padding:0 8px" data-a="meStaff" aria-label="이 기기 직원">'+S.staff.map(function(x){return '<option value="'+x.id+'" '+(x.id===st.id?'selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select>';
@@ -510,7 +511,7 @@ var A={
   noti:function(d,el){S.customer.noti[d.v]=el.checked;save();toast(el.checked?'알림을 켰어요':'알림을 껐어요')},
   meStaff:function(d,el){},
   clockIn:function(){var st=me(),a=myAtt(st);if(a&&a.in)return;S.attendance.push({id:uid(),staff:st.id,date:today(),in:hm(),out:''});S.alerts.owner.unshift(st.name+' 님 출근 '+hm());save();render();toast('출근을 기록했어요 · 사장님께 전달됐어요')},
-  clockOut:function(){var st=me(),a=myAtt(st);if(!a||a.out)return;a.out=hm();S.alerts.owner.unshift(st.name+' 님 퇴근 '+a.out);save();render();toast('퇴근을 기록했어요 · 수고하셨어요!')},
+  clockOut:function(){var st=me(),a=myAtt(st);if(!a||a.out)return;F.justOut=true;a.out=hm();S.alerts.owner.unshift(st.name+' 님 퇴근 '+a.out);save();render();toast('퇴근을 기록했어요 · 수고하셨어요!')},
   stampAdd:function(){var st=me();if(!st.perms.stamp){toast('스탬프 권한이 없어요');return}if((F.p4||'')!==S.customer.phone.slice(-4)){toast('체험판 손님 번호 뒤 4자리는 1234예요');return}
     S.customer.stamps++;S.stampLog++;S.customer.visits++;var msg='스탬프 1개 적립 ('+S.customer.stamps+'/10)';
     if(S.customer.stamps>=10){S.customer.stamps=0;S.coupons.unshift({id:uid(),type:'스탬프',title:'아메리카노 1잔 무료',until:'발급일부터 30일',used:false});msg='스탬프 10개 완성! 아메리카노 쿠폰을 보냈어요'}
