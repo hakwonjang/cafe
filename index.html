@@ -182,7 +182,7 @@ var F={};// 화면 안 입력값
 var slideI=0,slideTimer=null;
 
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
-function go(page,extra){S.page=page;F=extra||{};save();render();window.scrollTo(0,0)}
+function go(page,extra,nohist){S.page=page;F=extra||{};save();if(!nohist)try{history.pushState({r:S.role,p:page,x:extra||{}},'')}catch(e){}render();window.scrollTo(0,0)}
 function me(){return S.staff.filter(function(x){return x.id===S.meStaff})[0]||S.staff[0]}
 function staffBy(id){return S.staff.filter(function(x){return x.id===id})[0]||{name:'(삭제된 직원)',kind:''}}
 function menuBy(id){return S.menu.filter(function(x){return x.id===id})[0]}
@@ -477,7 +477,7 @@ function initSig(){var c=document.getElementById('sig');if(!c)return;sigDrawn=fa
 
 // ---------- 동작 ----------
 var A={
-  role:function(d){S.role=d.v;S.page=HOME[d.v];F={};save();render();window.scrollTo(0,0)},
+  role:function(d){if(S.role===d.v&&S.page===HOME[d.v])return;S.role=d.v;S.page=HOME[d.v];F={};save();try{history.pushState({r:S.role,p:S.page,x:{}},'')}catch(e){}render();window.scrollTo(0,0)},
   reset:function(){if(!A.reset.armed){A.reset.armed=true;setTimeout(function(){A.reset.armed=false},3000);toast('한 번 더 누르면 처음 상태로 되돌려요');return}A.reset.armed=false;S=defaults();F={};save();render();toast('처음 상태로 되돌렸어요')},
   go:function(d,el){var x={};if(el.dataset.t)x.t=el.dataset.t;if(el.dataset.s)x.s=el.dataset.s;go(d.v,x)},
   f:function(d){F[d.k]=d.v;render()},
@@ -565,6 +565,8 @@ document.addEventListener('change',function(e){var el=e.target;
   if(el.dataset.m2){S[el.dataset.m2]=el.value;save();toast('오늘 매출을 기록했어요')}
 });
 document.addEventListener('input',function(e){var el=e.target;if(el.dataset.m&&el.type!=='checkbox'){F[el.dataset.m]=el.value;if(el.dataset.m==='wage'){/* 가볍게 */}}});
+try{history.replaceState({r:S.role,p:S.page,x:{}},'')}catch(e){}
+window.addEventListener('popstate',function(e){var st=e.state;if(!st||!st.r)return;S.role=st.r;go(st.p,st.x,true)});
 render();
 })();
 </script>
