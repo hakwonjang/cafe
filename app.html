@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#2B2320">
 <title>예쁜카페</title>
 <script>/*외부용 1시간 체험 링크 (2026-12-08): 주소 끝에 ?x=1 이 붙은 링크로 연 기기는 처음 연 때부터 1시간만 쓸 수 있어요. 한 번 연 기기는 ?x 없이 열어도 같은 시간이 적용돼요. 그냥 주소(원장님용)는 제한 없음*/
-(function(){try{var K="cf_ext",H=36e5,x=new URLSearchParams(location.search).get("x"),s=+localStorage.getItem(K)||0;
+(function(){try{var K="cf_ext",H=36e5,Q=new URLSearchParams(location.search),x=Q.get("x");
+/*원장님 기기 풀기: 주소 끝 ?owner=we8acf4db 로 한 번 열면 1시간 제한이 풀리고, 그 기기는 외부용 링크를 잘못 눌러도 잠기지 않아요*/
+if(Q.get("owner")==="we8acf4db"){localStorage.removeItem(K);localStorage.setItem("cf_owner","1")}if(localStorage.getItem("cf_owner")==="1")return;var s=+localStorage.getItem(K)||0;
 if(x&&!s){s=Date.now();localStorage.setItem(K,String(s))}if(!s)return;window.CF_EXT=s;
 function lock(){var d=document.getElementById("cfLock");if(d)return;d=document.createElement("div");d.id="cfLock";d.setAttribute("role","dialog");
 d.style.cssText="position:fixed;inset:0;z-index:9999;background:#FFF8F3;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:'Noto Sans KR',sans-serif;color:#2B2320";
@@ -19,7 +21,7 @@ if(!p&&document.body){p=document.createElement("div");p.id="cfLeft";p.style.cssT
 if(p)p.textContent="체험 남은 시간 "+Math.max(1,Math.ceil(left/6e4))+"분";setTimeout(tick,30000)}
 if(H-(Date.now()-s)<=0){document.write('<style>#app,#toast{display:none!important}</style>')}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick()}catch(e){}})();</script>
-<script>/*새 버전 자동 확인*/(function(){var V="cafe-vx1h1208";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*새 버전 자동 확인*/(function(){var V="cafe-vown1208";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
