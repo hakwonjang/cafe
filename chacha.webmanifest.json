@@ -1,0 +1,31 @@
+{
+  "id": "chacha",
+  "name": "차차 상담 샘플",
+  "short_name": "차차",
+  "lang": "ko",
+  "start_url": "chacha.html",
+  "scope": "chacha",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EAD4",
+  "theme_color": "#3A2115",
+  "icons": [
+    {
+      "src": "chacha-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "chacha-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "chacha-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
