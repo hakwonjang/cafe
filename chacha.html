@@ -21,7 +21,7 @@ function bar(on){var b=document.getElementById("ccIn");if(b)b.style.display=on?"
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();P=e;if(!R.classList.contains("cclk"))bar(1)});
 window.addEventListener("appinstalled",function(){P=null;bar(0)});
 document.addEventListener("click",function(e){if(e.target.id==="ccGo"&&P){P.prompt();P=null;bar(0)}if(e.target.id==="ccX")bar(0)})})();</script>
-<script>/*새 버전 자동 확인*/(function(){var V="cafe-vcha1217e";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*새 버전 자동 확인*/(function(){var V="cafe-vcha1217f";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="chacha-icon.png">
 <link rel="icon" href="chacha-icon.png">
@@ -181,19 +181,19 @@ function defaults(){
     role:'customer',page:'home',meStaff:'s1',cust:false,
     shop:{name:'차차',hours:'',addr:'',tel:'',bank:'샘플은행 000-1234-5678',holder:'차차 (샘플 계좌)',depositHours:2,target:30},
     menu:[
-      {id:'m1',cat:'커피',name:'CHACHA커피',desc:'초콜릿과 소금 폼을 올린 시그니처 (아이스)',price:6300,img:'cm-chacha.jpg'},
-      {id:'m2',cat:'커피',name:'아메리카노',desc:'따뜻하게 · 차갑게',price:4000,img:'cm-americano.jpg'},
-      {id:'m3',cat:'커피',name:'카페라떼',desc:'부드러운 우유와 에스프레소',price:4500,img:'cm-latte.jpg'},
-      {id:'m4',cat:'음료',name:'오미자에이드',desc:'새콤달콤 오미자',price:5500,img:'cm-omija.jpg'},
-      {id:'m5',cat:'음료',name:'매실에이드',desc:'직접 담근 매실청으로 새콤달콤',price:5500,img:'cm-maesil.jpg'},
-      {id:'m6',cat:'음료',name:'무화과 스무디',desc:'무화과를 듬뿍 갈아 만든 스무디',price:6000,img:'cm-figsmoothie.jpg'},
-      {id:'m7',cat:'음료',name:'애플민트티',desc:'향긋한 애플민트',price:6000,img:'cm-minttea.jpg'},
-      {id:'m8',cat:'디저트',name:'트리샌드',desc:'말차 시트와 마스카포네 크림',price:6000,img:'cm-treesand.jpg',isNew:true},
-      {id:'m9',cat:'디저트',name:'차차케이크',desc:'고구마·치즈와 바삭한 크럼블',price:6200,img:'cm-chachacake.jpg'},
-      {id:'m10',cat:'디저트',name:'브라우니',desc:'진한 초콜릿',price:5500,img:'cm-brownie.jpg'},
-      {id:'m11',cat:'디저트',name:'버터바',desc:'고소한 버터 풍미',price:4200,img:'cm-butterbar.jpg'},
-      {id:'m12',cat:'디저트',name:'초코청크쿠키',desc:'큼직한 초콜릿 조각',price:3800,img:'cm-cookie.jpg'},
-      {id:'m13',cat:'디저트',name:'스콘',desc:'사과잼 · 무화과잼',price:4000,img:'cm-scone.jpg'}
+      {id:'m1',cat:'커피',name:'CHACHA커피',desc:'초콜릿과 소금 폼을 올린 시그니처 (아이스)',price:6300,img:'cm-chacha.jpg?2'},
+      {id:'m2',cat:'커피',name:'아메리카노',desc:'따뜻하게 · 차갑게',price:4000,img:'cm-americano.jpg?2'},
+      {id:'m3',cat:'커피',name:'카페라떼',desc:'부드러운 우유와 에스프레소',price:4500,img:'cm-latte.jpg?2'},
+      {id:'m4',cat:'음료',name:'오미자에이드',desc:'새콤달콤 오미자',price:5500,img:'cm-omija.jpg?2'},
+      {id:'m5',cat:'음료',name:'매실에이드',desc:'직접 담근 매실청으로 새콤달콤',price:5500,img:'cm-maesil.jpg?2'},
+      {id:'m6',cat:'음료',name:'무화과 스무디',desc:'무화과를 듬뿍 갈아 만든 스무디',price:6000,img:'cm-figsmoothie.jpg?2'},
+      {id:'m7',cat:'음료',name:'애플민트티',desc:'향긋한 애플민트',price:6000,img:'cm-minttea.jpg?2'},
+      {id:'m8',cat:'디저트',name:'트리샌드',desc:'말차 시트와 마스카포네 크림',price:6000,img:'cm-treesand.jpg?2',isNew:true},
+      {id:'m9',cat:'디저트',name:'차차케이크',desc:'고구마·치즈와 바삭한 크럼블',price:6200,img:'cm-chachacake.jpg?2'},
+      {id:'m10',cat:'디저트',name:'브라우니',desc:'진한 초콜릿',price:5500,img:'cm-brownie.jpg?2'},
+      {id:'m11',cat:'디저트',name:'버터바',desc:'고소한 버터 풍미',price:4200,img:'cm-butterbar.jpg?2'},
+      {id:'m12',cat:'디저트',name:'초코청크쿠키',desc:'큼직한 초콜릿 조각',price:3800,img:'cm-cookie.jpg?2'},
+      {id:'m13',cat:'디저트',name:'스콘',desc:'사과잼 · 무화과잼',price:4000,img:'cm-scone.jpg?2'}
     ],
     slides:['m8','m1','m9'],
     customer:{name:'김○○',phone:'010-0000-1234',stamps:7,visits:17,birthday:'12월 15일',noti:{news:true,coupon:true}},
