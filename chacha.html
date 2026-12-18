@@ -21,7 +21,7 @@ function bar(on){var b=document.getElementById("ccIn");if(b)b.style.display=on?"
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();P=e;if(!R.classList.contains("cclk"))bar(1)});
 window.addEventListener("appinstalled",function(){P=null;bar(0)});
 document.addEventListener("click",function(e){if(e.target.id==="ccGo"&&P){P.prompt();P=null;bar(0)}if(e.target.id==="ccX")bar(0)})})();</script>
-<script>/*새 버전 자동 확인*/(function(){var V="cafe-vcha1217f";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
+<script>/*새 버전 자동 확인*/(function(){var V="cafe-vcha1218a";try{fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var m=s.match(/cafe-v[0-9a-z]+/);if(m&&m[0]!==V){var k="cf_rl_"+m[0];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+Date.now()+location.hash)}}}).catch(function(){})}catch(e){}})();</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="chacha-icon.png">
 <link rel="icon" href="chacha-icon.png">
@@ -196,7 +196,7 @@ function defaults(){
       {id:'m13',cat:'디저트',name:'스콘',desc:'사과잼 · 무화과잼',price:4000,img:'cm-scone.jpg?2'}
     ],
     slides:['m8','m1','m9'],
-    customer:{name:'김○○',phone:'010-0000-1234',stamps:7,visits:17,birthday:'12월 15일',noti:{news:true,coupon:true}},
+    customer:{name:'김○○',phone:'010-0000-5010',stamps:7,visits:17,birthday:'12월 15일',noti:{news:true,coupon:true}},
     coupons:[
       {id:'c1',type:'생일',title:'조각 케이크 1개 무료',until:'12월 31일까지',used:false},
       {id:'c2',type:'신메뉴',title:'음료 1,000원 할인',until:'12월 20일까지',used:false},
@@ -588,7 +588,7 @@ var A={
     var E=new TextEncoder();
     crypto.subtle.importKey('raw',E.encode(k+':'+v),'PBKDF2',false,['deriveBits']).then(function(q){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('chacha-login'),iterations:120000},q,256)}).then(function(b){
       var h=Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
-      if(h==='8b5cc2f1c3e22a57ce558ac48bb79874dfcf0ff899c0f1eeff3adbf202f453d2')A.enter('owner','사장님, 반가워요');else if(h==='607f40533c1bb315457871cd14f5682b079545025699ac50bb5e1de81abc6965'){S.meStaff='s1';A.enter('staff',me().name+' 님, 반가워요')}else toast('등록되지 않은 번호예요')}).catch(function(){toast('로그인하지 못했어요. 다시 눌러 주세요')})},
+      if(h==='62a3a53085e851eba067bed3b451ef2aebb3eb9152a53c9f689536a63930d10f')A.enter('owner','사장님, 반가워요');else if(h==='c5fb9a4136b8f3b9cd2b5f5967d57217b60808c3b6e98a195476dfe8621a89aa'){S.meStaff='s1';A.enter('staff',me().name+' 님, 반가워요')}else toast('등록되지 않은 번호예요')}).catch(function(){toast('로그인하지 못했어요. 다시 눌러 주세요')})},
   reset:function(){if(!A.reset.armed){A.reset.armed=true;setTimeout(function(){A.reset.armed=false},3000);toast('한 번 더 누르면 처음 상태로 되돌려요');return}A.reset.armed=false;S=defaults();F={};save();render();toast('처음 상태로 되돌렸어요')},
   go:function(d,el){var x={};if(el.dataset.t)x.t=el.dataset.t;if(el.dataset.s)x.s=el.dataset.s;go(d.v,x)},
   f:function(d){F[d.k]=d.v;render()},
